@@ -1,0 +1,6 @@
+Context chunks:
+{context}
+
+Question: {query}
+
+Provide a precise answer citing sources:

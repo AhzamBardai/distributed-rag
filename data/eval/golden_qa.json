@@ -1,0 +1,20 @@
+[
+  {
+    "id": "qa_001",
+    "question": "What is the role of a message broker in distributed systems?",
+    "ground_truth_answer": "A message broker decouples producers from consumers, enabling asynchronous communication and independent scaling of each side.",
+    "relevant_doc_ids": []
+  },
+  {
+    "id": "qa_002",
+    "question": "What is the difference between BFS and DFS graph traversal?",
+    "ground_truth_answer": "BFS explores nodes level by level using a queue; DFS explores as deep as possible using a stack or recursion.",
+    "relevant_doc_ids": []
+  },
+  {
+    "id": "qa_003",
+    "question": "How does gradient descent work?",
+    "ground_truth_answer": "Gradient descent iteratively updates model parameters in the direction opposite the gradient of the loss function.",
+    "relevant_doc_ids": []
+  }
+]

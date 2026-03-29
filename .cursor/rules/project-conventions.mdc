@@ -1,0 +1,29 @@
+---
+description: Project-specific conventions for distributed-rag
+globs: ["**/*.py", "**/*.yml", "**/*.yaml"]
+alwaysApply: true
+---
+
+# distributed-rag Project Conventions
+
+## Service Boundaries
+Each service under `services/` is independently deployable.
+Never import directly between services — cross-service contracts live in `shared/schemas/`.
+
+## Kafka Topics
+All topic names use `KafkaTopic` enum from the service's `constants.py`.
+Never hardcode topic strings like `"documents.raw"` in business logic.
+
+## Retrieval Modes
+`RetrievalMode` enum in `services/query/constants.py` controls the ablation study.
+The `retrieval_mode` request parameter makes switching a runtime choice, not a code change.
+
+## Evaluation
+All evaluation scripts write results to `results/` with ISO date suffix.
+Never overwrite previous results — append date to filename.
+Golden QA pairs in `data/eval/golden_qa.json` are read-only ground truth.
+
+## Prompts
+Prompts live in `prompts/<version>/`. Active version is `prompts/current/` (symlink).
+Prompt changes require running `scripts/prompt_regression_test.py` before merge.
+CI gate: NDCG@3 must not drop more than 5% vs. previous version's score.

@@ -1,0 +1,6 @@
+Context:
+{context}
+
+Question: {query}
+
+Answer based only on the context above:
