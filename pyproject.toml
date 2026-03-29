@@ -10,26 +10,51 @@ name = "distributed-rag"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
+    # Shared across all services
     "fastapi>=0.115.0",
     "uvicorn[standard]>=0.30.0",
-    "celery>=5.4.0",
+    "pydantic-settings>=2.0.0",
+    "structlog>=24.0.0",
+    "prometheus-client>=0.21.0",
+    "httpx>=0.27.0",
+    "tenacity>=9.0.0",
+    "python-multipart>=0.0.9",
+    # Service-specific deps below; use optional groups in Dockerfiles
+    # (kept here so `pip install -e .` works for monorepo local dev)
     "confluent-kafka>=2.5.0",
     "qdrant-client>=1.10.0",
     "sentence-transformers>=3.0.0",
     "rank-bm25>=0.2.2",
     "pypdf>=4.0.0",
-    "pydantic-settings>=2.0.0",
-    "structlog>=24.0.0",
-    "prometheus-client>=0.21.0",
     "redis>=5.0.0",
-    "httpx>=0.27.0",
-    "tenacity>=9.0.0",
     "fastembed>=0.3.6",
     "groq>=0.12.0",
-    "python-multipart>=0.0.9",
+    "celery>=5.4.0",
 ]
 
 [project.optional-dependencies]
+# Per-service install groups — Dockerfiles use these to avoid pulling unused deps.
+# The ingestion + LLM services don't need ML models; embedding + query do.
+ingestion = [
+    "confluent-kafka>=2.5.0",
+    "redis>=5.0.0",
+    "pypdf>=4.0.0",
+]
+embedding = [
+    "confluent-kafka>=2.5.0",
+    "qdrant-client>=1.10.0",
+    "fastembed>=0.3.6",
+    "sentence-transformers>=3.0.0",
+    "redis>=5.0.0",
+]
+query = [
+    "qdrant-client>=1.10.0",
+    "fastembed>=0.3.6",
+    "sentence-transformers>=3.0.0",
+]
+llm = [
+    "groq>=0.12.0",
+]
 eval = [
     "ragas>=0.2.0",
     "datasets>=2.20.0",
