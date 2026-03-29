@@ -248,7 +248,7 @@ def run_rag_chain(qa_pairs: list[dict]) -> list[dict]:
                 "retrieval_mode": "hybrid",
             })
             chunks = qr.json()["chunks"]
-            context = [c["text"][:1500] for c in chunks[:3]]
+            context = [c["text"][:2000] for c in chunks[:5]]
             retrieval_ms = round(qr.json()["latency_ms"], 1)
 
             # Generate
@@ -467,10 +467,15 @@ def write_report(
     w(f"")
     w(f"| File | Size | Chunks Embedded |")
     w(f"|---|---|---|")
+    import os
+    chunk_size = int(os.getenv("CHUNK_SIZE", "128"))
     for name in job_map:
         fpath = DATA_DIR / f"{name}.txt"
         size_kb = round(fpath.stat().st_size / 1024, 1) if fpath.exists() else 0
-        w(f"| `{name}.txt` | {size_kb} KB | 1 (chunk_size=512) |")
+        words = len(fpath.read_text().split()) if fpath.exists() else 0
+        step = max(chunk_size - int(os.getenv("CHUNK_OVERLAP", "20")), 1)
+        est_chunks = max(1, math.ceil(words / step)) if words else "?"
+        w(f"| `{name}.txt` | {size_kb} KB | ~{est_chunks} (chunk_size={chunk_size}) |")
     w(f"")
     w(f"*Note: With production-sized documents (multi-hundred-page PDFs), each document "
       f"would produce dozens to hundreds of chunks, significantly increasing recall diversity.*")

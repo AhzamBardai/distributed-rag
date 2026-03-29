@@ -62,7 +62,7 @@ def test_ingest_and_query_pipeline() -> None:
     with httpx.Client(base_url=INGESTION_URL, timeout=30) as client:
         resp = client.post(
             "/ingest",
-            files={"file": ("integration_test.txt", doc_text.encode(), "text/plain")},
+        files={"file": ("integration_test.txt", doc_text.encode(), "text/plain")},
         )
     assert resp.status_code == 202, f"Ingest failed: {resp.status_code} {resp.text}"
     job_id = resp.json()["job_id"]

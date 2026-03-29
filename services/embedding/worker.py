@@ -135,12 +135,20 @@ def _process_message(
     # Sparse (BM25) embeddings — same model used in query service for consistency
     sparse_results = list(sparse_model.embed(chunks))
 
+    total_chunks = len(chunks)
     points: list[PointStruct] = []
     for i, (chunk_str, dense_vec, sparse_emb) in enumerate(
         zip(chunks, dense_vectors, sparse_results, strict=True)
     ):
         # Deterministic chunk ID from (job_id, index) so re-ingestion is idempotent
         chunk_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{event.job_id}:{i}"))
+        # Vectors are computed from clean chunk text to preserve retrieval quality.
+        # The stored text prefixes the source filename so the LLM can cite documents
+        # without requiring separate metadata injection in the application layer.
+        display_text = (
+            f"[Source: {event.source_filename} | Chunk {i + 1}/{total_chunks}]\n"
+            f"{chunk_str}"
+        )
         points.append(
             PointStruct(
                 id=chunk_id,
@@ -154,7 +162,8 @@ def _process_message(
                 payload={
                     "doc_id": event.job_id,
                     "chunk_index": i,
-                    "text": chunk_str,
+                    "total_chunks": total_chunks,
+                    "text": display_text,
                     "source": event.source_filename,
                 },
             )
