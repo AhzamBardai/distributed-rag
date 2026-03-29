@@ -3,35 +3,35 @@
     "id": "qa_001",
     "question": "What is the role of a message broker in distributed systems?",
     "ground_truth_answer": "A message broker decouples producers from consumers, enabling asynchronous communication and independent scaling of each side.",
-    "relevant_doc_ids": [],
+    "relevant_doc_ids": ["2fc3d88b-7009-4940-9a63-56b486e5387b"],
     "topic": "message_brokers"
   },
   {
     "id": "qa_002",
     "question": "What is the difference between BFS and DFS graph traversal?",
     "ground_truth_answer": "BFS explores nodes level by level using a queue; DFS explores as deep as possible using a stack or recursion.",
-    "relevant_doc_ids": [],
+    "relevant_doc_ids": ["f32023d6-2c55-400a-b7bd-8241ebc9d58a"],
     "topic": "graph_algorithms"
   },
   {
     "id": "qa_003",
     "question": "How does gradient descent work in machine learning?",
     "ground_truth_answer": "Gradient descent iteratively updates model parameters in the direction opposite the gradient of the loss function, reducing the loss over iterations.",
-    "relevant_doc_ids": [],
+    "relevant_doc_ids": ["9b02e1d7-4d89-45b5-b008-1c677aaf587f"],
     "topic": "machine_learning"
   },
   {
     "id": "qa_004",
     "question": "What distance metrics are used in vector similarity search?",
     "ground_truth_answer": "Common distance metrics include cosine similarity (angle between vectors), Euclidean distance (L2), and dot product.",
-    "relevant_doc_ids": [],
+    "relevant_doc_ids": ["e7965f90-82aa-41f1-a767-eb561e712454"],
     "topic": "vector_databases"
   },
   {
     "id": "qa_005",
     "question": "What is Retrieval-Augmented Generation and why is chunking important?",
     "ground_truth_answer": "RAG enhances LLM responses by retrieving relevant documents as context. Chunking splits documents into smaller pieces because embedding models have token limits and smaller chunks enable more precise retrieval.",
-    "relevant_doc_ids": [],
+    "relevant_doc_ids": ["36e626a8-2362-4dde-b6ec-863942483386"],
     "topic": "retrieval_augmented_generation"
   }
 ]
