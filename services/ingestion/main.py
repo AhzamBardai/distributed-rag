@@ -44,7 +44,7 @@ documents_ingested_total = Counter(
 )
 
 # Module-level singletons; replaced by fakes in unit tests via patch
-_redis_client: redis_lib.Redis = redis_lib.from_url(  # type: ignore[assignment]
+_redis_client: redis_lib.Redis[str] = redis_lib.from_url(
     settings.redis_url, decode_responses=True
 )
 

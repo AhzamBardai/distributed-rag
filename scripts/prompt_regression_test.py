@@ -45,7 +45,7 @@ def run_eval(prompt_version: str, base_url: str) -> float:
             resp = client.post(
                 "/query",
                 json={
-                    "query": item["query"],
+                    "query": item["question"],
                     "top_k": 3,
                     "retrieval_mode": "hybrid",
                 },

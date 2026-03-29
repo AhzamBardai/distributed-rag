@@ -98,7 +98,7 @@ def _process_message(
     dense_model: SentenceTransformer,
     sparse_model: SparseTextEmbedding,
     qdrant: QdrantClient,
-    redis_client: redis_lib.Redis,  # type: ignore[type-arg]
+    redis_client: redis_lib.Redis[str],
 ) -> None:
     """Chunk, embed (dense + sparse), upsert, and update Redis status for one document.
 
@@ -109,7 +109,10 @@ def _process_message(
         qdrant: Connected Qdrant client.
         redis_client: Redis client for status updates.
     """
-    payload: dict[str, Any] = json.loads(msg.value())
+    raw = msg.value()
+    if raw is None:
+        return
+    payload: dict[str, Any] = json.loads(raw)
     event = DocumentIngestedEvent(**payload)
     log = logger.bind(trace_id=event.job_id, filename=event.source_filename)
 
@@ -187,7 +190,7 @@ def run_worker() -> None:
     dense_model = SentenceTransformer(EmbeddingModel.ALL_MINILM_L6_V2)
     sparse_model = SparseTextEmbedding("Qdrant/bm25")
     qdrant = QdrantClient(url=settings.qdrant_url)
-    redis_client: redis_lib.Redis = redis_lib.from_url(  # type: ignore[type-arg, assignment]
+    redis_client: redis_lib.Redis[str] = redis_lib.from_url(
         settings.redis_url, decode_responses=True
     )
 
@@ -202,10 +205,11 @@ def run_worker() -> None:
             msg: Message | None = consumer.poll(timeout=1.0)
             if msg is None:
                 continue
-            if msg.error():
-                if msg.error().code() == KafkaError._PARTITION_EOF:
+            err = msg.error()
+            if err is not None:
+                if err.code() == KafkaError._PARTITION_EOF:
                     continue
-                raise KafkaException(msg.error())
+                raise KafkaException(err)
             try:
                 _process_message(msg, dense_model, sparse_model, qdrant, redis_client)
                 # Safe to commit: Qdrant confirmed the write above

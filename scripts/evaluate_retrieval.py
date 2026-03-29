@@ -117,7 +117,8 @@ def _eval_mode(
                 log.warning("eval.query_failed", mode=mode, error=str(exc))
                 retrieved_ids = []
 
-            relevant_ids: set[str] = set(item.get("relevant_doc_ids", []))  # type: ignore[arg-type]
+            raw_ids = item.get("relevant_doc_ids", [])
+            relevant_ids: set[str] = set(raw_ids) if isinstance(raw_ids, list) else set()
             ndcg_scores.append(_ndcg_at_k(retrieved_ids, relevant_ids))
             prec_scores.append(_precision_at_k(retrieved_ids, relevant_ids))
             mrr_scores.append(_mrr(retrieved_ids, relevant_ids))
