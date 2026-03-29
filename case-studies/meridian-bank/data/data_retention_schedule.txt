@@ -1,0 +1,196 @@
+MERIDIAN BANK — REGULATORY DATA RETENTION SCHEDULE
+Policy Number: CMP-GOV-005 | Version: 5.1
+Effective Date: January 1, 2026 | Review Date: December 31, 2026
+Owner: Chief Compliance Officer | Approved By: Legal, Risk, Compliance Committee
+
+=============================================================================
+PURPOSE AND LEGAL AUTHORITY
+=============================================================================
+
+This schedule establishes the minimum and maximum retention periods for all
+categories of records created or maintained by Meridian Bank and its subsidiaries.
+Retention requirements derive from multiple legal authorities including but not
+limited to:
+
+  - Bank Secrecy Act (BSA), 31 U.S.C. 5311 et seq.
+  - Federal Deposit Insurance Act, 12 U.S.C. 1811 et seq.
+  - Securities Exchange Act, 15 U.S.C. 78a et seq.
+  - Truth in Lending Act / Regulation Z, 12 CFR 1026
+  - Real Estate Settlement Procedures Act, 12 CFR 1024
+  - Equal Credit Opportunity Act / Regulation B, 12 CFR 1002
+  - EU/UK GDPR (for European/UK personal data)
+  - IRS regulations (26 CFR)
+  - State banking and consumer protection laws
+
+All employees with records management responsibilities must comply with this
+schedule. Records must not be destroyed before the minimum retention period
+expires unless required by a court order. Records subject to a legal hold
+must not be destroyed regardless of this schedule.
+
+=============================================================================
+SECTION 1: BANKING AND ACCOUNT RECORDS
+=============================================================================
+
+1.1 DEPOSIT ACCOUNTS
+
+  | Record Type                        | Retention Period          | Authority       |
+  |------------------------------------|---------------------------|-----------------|
+  | Account opening documents (CIP)    | 5 years after closure     | BSA 31 CFR 1020 |
+  | Signature cards                    | 6 years after closure     | State law       |
+  | Account statements                 | 7 years                   | Fed / OCC       |
+  | Checks (paid/returned)             | 7 years                   | UCC Art. 4      |
+  | Deposit tickets                    | 5 years                   | Fed / OCC       |
+  | Stop payment orders                | 7 years after expiration  | UCC Art. 4      |
+  | Safe deposit box records           | 10 years after closure    | State law       |
+  | Dormant account records            | 7 years from dormancy     | State escheat   |
+
+1.2 LOAN AND CREDIT RECORDS
+
+  | Record Type                        | Retention Period          | Authority       |
+  |------------------------------------|---------------------------|-----------------|
+  | Mortgage loan files                | 7 years after repayment   | RESPA / Reg B   |
+  | Mortgage applications (denied)     | 25 months from decision   | Reg B / HMDA    |
+  | Commercial loan files              | 7 years after repayment   | Fed / OCC       |
+  | Consumer loan files                | 7 years after repayment   | Reg Z / Reg B   |
+  | Credit card records                | 7 years after account     | Reg Z           |
+  | Appraisal reports                  | 7 years after origination | FIRREA          |
+  | Flood determination records        | Life of loan              | Flood Insurance |
+  | Adverse action notices             | 25 months                 | Reg B           |
+
+1.3 WIRE TRANSFERS AND PAYMENTS
+
+  | Record Type                        | Retention Period          | Authority       |
+  |------------------------------------|---------------------------|-----------------|
+  | Wire transfer records (domestic)   | 5 years                   | BSA 31 CFR 1020 |
+  | Wire transfer records (international) | 5 years               | BSA / OFAC      |
+  | ACH transaction records            | 6 years                   | NACHA rules     |
+  | Payment dispute records            | 5 years                   | Reg E / UCC     |
+  | Correspondent banking records      | 5 years                   | BSA             |
+
+=============================================================================
+SECTION 2: COMPLIANCE AND REGULATORY RECORDS
+=============================================================================
+
+2.1 AML / BSA RECORDS
+
+  | Record Type                        | Retention Period          | Authority       |
+  |------------------------------------|---------------------------|-----------------|
+  | Currency Transaction Reports (CTRs)| 5 years from filing       | BSA 31 CFR 1010 |
+  | Suspicious Activity Reports (SARs) | 5 years from filing       | BSA 31 CFR 1020 |
+  | SAR supporting documentation       | 5 years from filing       | BSA 31 CFR 1020 |
+  | Beneficial ownership records       | 5 years after closure     | FinCEN CDD rule |
+  | KYC/CIP records                    | 5 years after closure     | BSA             |
+  | OFAC screening records             | 5 years                   | OFAC / BSA      |
+  | AML training records               | 5 years                   | BSA / FFIEC     |
+  | AML risk assessments               | 5 years                   | FFIEC           |
+
+2.2 CONSUMER COMPLIANCE RECORDS
+
+  | Record Type                        | Retention Period          | Authority       |
+  |------------------------------------|---------------------------|-----------------|
+  | HMDA loan application register     | 3 years                   | HMDA            |
+  | CRA records                        | 3 years                   | CRA / Reg BB    |
+  | Fair lending analyses              | 3 years                   | ECOA / FHA      |
+  | Reg E dispute records              | 3 years                   | Reg E           |
+  | Reg DD (Truth in Savings) ads      | 2 years                   | Reg DD          |
+  | Customer complaint records         | 5 years                   | CFPB            |
+
+=============================================================================
+SECTION 3: CORPORATE AND GOVERNANCE RECORDS
+=============================================================================
+
+  | Record Type                        | Retention Period          | Authority       |
+  |------------------------------------|---------------------------|-----------------|
+  | Board minutes and resolutions      | PERMANENT                 | State law       |
+  | Corporate charter / bylaws         | PERMANENT                 | State law       |
+  | Shareholder records                | PERMANENT                 | State law       |
+  | Annual reports and financial stmts | 7 years                   | SEC / Tax       |
+  | Tax returns and supporting docs    | 7 years                   | IRS             |
+  | Audit reports (internal/external)  | 7 years                   | Fed / OCC       |
+  | Regulatory examination reports     | 7 years                   | Fed / OCC       |
+  | Policies and procedures            | 7 years after supersession| Best practice   |
+  | Contracts and agreements           | 7 years after expiration  | UCC / State law |
+
+=============================================================================
+SECTION 4: TECHNOLOGY AND SECURITY RECORDS
+=============================================================================
+
+  | Record Type                        | Retention Period          | Authority       |
+  |------------------------------------|---------------------------|-----------------|
+  | System access logs (CDE)           | 1 year                    | PCI DSS 10.7    |
+  | Security event logs (SIEM)         | 1 year minimum (3 months  | PCI DSS 10.7    |
+  |                                    | immediately available)    |                 |
+  | Change management records          | 3 years                   | PCI DSS / Ops   |
+  | Vulnerability scan results         | 3 years                   | PCI DSS 11.3    |
+  | Penetration test reports           | 3 years                   | PCI DSS 11.4    |
+  | Incident response records          | 5 years                   | PCI DSS / BSA   |
+  | Data breach notification records   | 5 years                   | GDPR / State    |
+  | Encryption key management records  | 7 years after key retirement | PCI DSS 3.5  |
+  | CCTV footage (branches)            | 30 days (no active hold)  | State law       |
+  | CCTV footage (ATMs)                | 90 days                   | State law / OCC |
+
+=============================================================================
+SECTION 5: HUMAN RESOURCES RECORDS
+=============================================================================
+
+  | Record Type                        | Retention Period          | Authority       |
+  |------------------------------------|---------------------------|-----------------|
+  | Employee personnel files           | 7 years after termination | EEOC / State    |
+  | I-9 employment eligibility         | 3 years from hire OR 1    | IRCA            |
+  |                                    | year after termination    |                 |
+  | Payroll records                    | 7 years                   | FLSA / IRS      |
+  | Benefits records (ERISA plans)     | 6 years after plan year   | ERISA           |
+  | Workers' compensation              | 5 years                   | State law       |
+  | OSHA injury/illness records        | 5 years                   | OSHA 1904       |
+  | Background check records           | 5 years                   | FCRA            |
+  | Training records (AML, compliance) | 5 years                   | BSA / FFIEC     |
+
+=============================================================================
+SECTION 6: RECORDS DESTRUCTION PROCEDURES
+=============================================================================
+
+6.1 AUTHORIZED DESTRUCTION
+
+Records may only be destroyed after:
+  (a) The minimum retention period has been met AND
+  (b) No legal hold has been placed on the record AND
+  (c) Destruction has been authorized by the Records Management Officer
+
+6.2 DESTRUCTION METHODS
+
+  Paper records: Cross-cut shredding (DIN 66399 Level P-4 minimum) or
+  incineration by a licensed destruction vendor.
+
+  Electronic records: Overwriting (DoD 5220.22-M standard), degaussing,
+  or physical destruction of media. Secure deletion is documented in the
+  Data Destruction Certificate.
+
+  Cloud-stored records: Verified deletion via API with certificate from
+  the cloud provider confirming deletion and backup elimination.
+
+6.3 LEGAL HOLDS
+
+When litigation, regulatory investigation, or examination is anticipated or
+commenced, the Legal Department will issue a legal hold notice suspending
+destruction of all potentially relevant records. Legal holds supersede
+normal destruction schedules. Records under legal hold may not be destroyed
+until the Legal Department issues a formal hold release.
+
+6.4 DESTRUCTION LOG
+
+All records destructions must be logged in the Records Destruction Register
+maintained by the Records Management Officer. The log captures:
+  - Description and volume of records destroyed
+  - Retention category and period met
+  - Date of destruction
+  - Method of destruction
+  - Name of authorizing officer
+  - Certificate number from destruction vendor (for outsourced destruction)
+
+=============================================================================
+CONTACT
+=============================================================================
+
+Chief Compliance Officer: cco@meridianbank.internal
+Records Management Officer: records@meridianbank.internal
+Legal Holds: legal-holds@meridianbank.internal

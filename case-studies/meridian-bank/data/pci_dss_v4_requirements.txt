@@ -1,0 +1,217 @@
+MERIDIAN BANK — PCI DSS v4.0 COMPLIANCE REQUIREMENTS
+Internal Compliance Document | Classification: Internal Use Only
+Last Updated: Q1 2026 | Owner: Information Security & Compliance
+
+=============================================================================
+OVERVIEW
+=============================================================================
+
+Meridian Bank is a Level 1 PCI DSS merchant and service provider, processing over
+12 million payment card transactions annually. PCI DSS v4.0 became the mandatory
+standard as of March 31, 2024. All systems within Meridian's Cardholder Data
+Environment (CDE) must comply with all 12 PCI DSS requirements.
+
+This document summarizes Meridian Bank's obligations under PCI DSS v4.0, applicable
+systems, compensating controls, and audit procedures.
+
+=============================================================================
+REQUIREMENT 1: INSTALL AND MAINTAIN NETWORK SECURITY CONTROLS
+=============================================================================
+
+Meridian must maintain network security controls (NSCs) — firewalls and router
+configurations — that restrict inbound and outbound traffic to only what is
+necessary for the cardholder data environment.
+
+1.1 Processes and mechanisms for installing and maintaining NSCs are defined and
+    understood. All NSC configurations are documented, reviewed quarterly, and
+    approved by the Information Security Officer (ISO).
+
+1.2 Network security controls are configured and maintained. All connections between
+    the CDE and untrusted networks must be documented in a current network diagram.
+    Inbound and outbound traffic is restricted to only that which is necessary.
+    All other traffic is denied by default ("deny all").
+
+1.3 Network access to and from the cardholder data environment is restricted.
+    Direct public access to any component storing, processing, or transmitting
+    cardholder data (CHD) is prohibited. All DMZ systems must restrict outbound
+    traffic to only necessary services.
+
+1.4 Network connections between trusted and untrusted networks are controlled.
+    Personal firewall software or equivalent functionality must be active on all
+    end-user devices that connect to both the internet and the CDE.
+
+=============================================================================
+REQUIREMENT 2: APPLY SECURE CONFIGURATIONS TO ALL SYSTEM COMPONENTS
+=============================================================================
+
+2.1 Processes for managing vendor defaults and other security parameters are defined.
+    All vendor-supplied default passwords must be changed before any system is
+    placed into the production environment. Default accounts that are not required
+    must be removed or disabled.
+
+2.2 System components are configured and managed securely. Configuration standards
+    must be developed for all system types in the CDE. Standards must address all
+    known security vulnerabilities and must be consistent with industry-accepted
+    system hardening standards (CIS Benchmarks, NIST SP 800-70).
+
+2.3 Wireless environments are configured and managed securely. All wireless vendor
+    defaults must be changed. WPA3 is required for all wireless networks that access
+    the CDE. WEP is prohibited.
+
+=============================================================================
+REQUIREMENT 3: PROTECT STORED ACCOUNT DATA
+=============================================================================
+
+3.1 Processes and mechanisms for protecting stored account data are defined.
+    Meridian must maintain a data retention and disposal policy that limits storage
+    of cardholder data to the minimum necessary for legal, regulatory, and business
+    requirements.
+
+3.2 Storage of account data is kept to a minimum. The following data elements must
+    NEVER be stored after transaction authorization:
+    - Full track data (magnetic stripe or chip equivalent)
+    - Card Verification Code (CVV2/CVC2)
+    - PIN or PIN block
+    The Primary Account Number (PAN) may only be stored if there is a legitimate
+    business need and it is rendered unreadable everywhere it is stored.
+
+3.3 Sensitive authentication data (SAD) is not stored after authorization.
+    Any storage of SAD is a critical compliance violation and must be reported
+    to the CISO and General Counsel within 24 hours of discovery.
+
+3.4 Access to PAN is restricted. The PAN must be masked when displayed (first 6
+    and last 4 digits maximum are visible). Hashing (one-way cryptographic hash)
+    must use SHA-256 or stronger. Truncation or tokenization are preferred methods
+    for rendering PAN unreadable in storage.
+
+3.5 Primary Account Number is secured wherever stored. Strong cryptography is
+    required for PAN storage using AES-256 or equivalent. Cryptographic key
+    management procedures must follow NIST SP 800-57.
+
+=============================================================================
+REQUIREMENT 4: PROTECT CARDHOLDER DATA WITH STRONG CRYPTOGRAPHY DURING TRANSMISSION
+=============================================================================
+
+4.1 Processes for protecting cardholder data during transmission are defined.
+    All transmissions of cardholder data over open, public networks must use
+    strong cryptography. Acceptable protocols: TLS 1.2 or higher. TLS 1.0
+    and 1.1 are prohibited. SSL is prohibited.
+
+4.2 Cardholder data is protected with strong cryptography during transmission.
+    Meridian must maintain an inventory of all locations where PAN is transmitted.
+    Wireless transmissions of PAN must use WPA3 and additional application-level
+    encryption.
+
+=============================================================================
+REQUIREMENT 5: PROTECT ALL SYSTEMS AND NETWORKS FROM MALICIOUS SOFTWARE
+=============================================================================
+
+5.1 Anti-malware solutions are deployed and maintained on all system components
+    where anti-malware is commonly affected by malicious software. This includes
+    all servers and end-user devices in the CDE.
+
+5.2 Anti-malware mechanisms and processes are active and monitored.
+    Anti-malware software must be kept current (definition files updated daily),
+    perform periodic scans, generate audit logs, and cannot be disabled by users.
+
+5.3 Anti-phishing mechanisms protect users against phishing attacks.
+    Email filtering, web content filtering, and end-user security awareness training
+    (minimum annual) are required for all personnel with access to the CDE.
+
+=============================================================================
+REQUIREMENT 6: DEVELOP AND MAINTAIN SECURE SYSTEMS AND SOFTWARE
+=============================================================================
+
+6.1 Security vulnerabilities are identified and managed. Meridian must subscribe
+    to security vulnerability information sources and use a risk-ranking process
+    to identify and address vulnerabilities.
+
+    Risk ranking: Critical (CVSS 9.0–10.0) — patch within 30 days.
+                  High (CVSS 7.0–8.9) — patch within 30 days.
+                  Medium (CVSS 4.0–6.9) — patch within 90 days.
+                  Low (CVSS 0.1–3.9) — patch at next scheduled maintenance.
+
+6.2 Bespoke and custom software is developed securely. All in-house payment
+    applications must follow OWASP Secure Coding Guidelines. Code reviews are
+    mandatory before any code that processes PAN is deployed.
+
+6.3 Security vulnerabilities are identified and addressed. A web application
+    firewall (WAF) must be deployed in front of all public-facing web applications
+    that accept or process cardholder data.
+
+=============================================================================
+REQUIREMENT 7: RESTRICT ACCESS TO SYSTEM COMPONENTS AND CARDHOLDER DATA
+=============================================================================
+
+7.1 Processes for access control are defined and managed. Access to cardholder
+    data and systems must follow the principle of least privilege. Access rights
+    must be formally approved and documented.
+
+7.2 Access to system components and data is appropriately defined and assigned.
+    Role-based access control (RBAC) must be implemented. All user IDs must have
+    the minimum access needed for their job function.
+
+7.3 Access to system components and data is managed via an access control system.
+    An access control system must automatically deny access to resources unless
+    explicitly permitted. All access to the CDE is logged.
+
+=============================================================================
+REQUIREMENT 8: IDENTIFY USERS AND AUTHENTICATE ACCESS TO SYSTEM COMPONENTS
+=============================================================================
+
+8.1 Processes for user identification and authentication are defined and managed.
+    All users must have a unique ID. Shared or group IDs are prohibited in the CDE.
+
+8.2 User identification and related accounts for users and administrators are
+    strictly managed. Inactive accounts must be disabled after 90 days of inactivity.
+    Terminated user accounts must be removed or disabled immediately upon termination.
+
+8.3 User authentication is established and managed. Multi-factor authentication
+    (MFA) is required for all access to the CDE, including all non-console
+    administrative access and all remote network access. Acceptable MFA methods:
+    TOTP apps, hardware tokens (FIDO2), or SMS OTP (lower preference due to SIM
+    swapping risk — must be documented as compensating control).
+
+8.4 Passwords are managed. Minimum password length: 12 characters. Must contain
+    uppercase, lowercase, numeric, and special characters. Must not match any of
+    the last 4 passwords. Must be changed every 90 days for privileged accounts.
+    Failed login attempts: account locked after 6 attempts within 30 minutes.
+
+=============================================================================
+REQUIREMENT 11: TEST SECURITY OF SYSTEMS AND NETWORKS REGULARLY
+=============================================================================
+
+11.1 Processes for security testing of system components are defined.
+     Meridian must maintain a penetration testing methodology that meets PCI DSS
+     requirements. Penetration testing must be performed at least annually and
+     after any significant infrastructure or application upgrade.
+
+11.2 Wireless access points are managed. Authorized and unauthorized wireless access
+     points are identified quarterly. Rogue AP detection tools are required for all
+     areas near the CDE.
+
+11.3 External and internal vulnerabilities are regularly identified, prioritized,
+     and addressed. External vulnerability scans are required quarterly and must be
+     performed by an approved scanning vendor (ASV). Internal scans are required
+     quarterly and after significant network changes.
+
+11.4 External and internal penetration testing is regularly performed. Network
+     penetration testing must cover the full CDE perimeter. Application penetration
+     testing must include all input validation, authentication, and authorization
+     controls. Findings must be remediated within 90 days for High/Critical findings.
+
+=============================================================================
+ANNUAL COMPLIANCE CALENDAR
+=============================================================================
+
+Q1: Annual penetration testing (external + internal); SAQ/ROC submission
+Q2: ASV external vulnerability scan; access control review
+Q3: Security awareness training renewal; wireless AP survey
+Q4: Policy review and update; ASV external vulnerability scan; risk assessment
+
+=============================================================================
+CONTACT
+=============================================================================
+
+PCI Compliance Program Manager: compliance-pci@meridianbank.internal
+Information Security Officer: iso@meridianbank.internal

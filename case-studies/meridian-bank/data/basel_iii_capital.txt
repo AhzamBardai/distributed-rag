@@ -1,0 +1,212 @@
+MERIDIAN BANK — BASEL III CAPITAL ADEQUACY FRAMEWORK
+Policy Number: CMP-CAP-003 | Version: 3.0
+Effective Date: January 1, 2026 | Review Date: December 31, 2026
+Owner: Chief Risk Officer | Approved By: Risk Committee
+
+=============================================================================
+OVERVIEW
+=============================================================================
+
+Meridian Bank is subject to the Basel III capital framework as implemented in the
+United States through the Federal Reserve's and OCC's capital rules (12 CFR Part
+3, 12 CFR Part 217). This document summarizes Meridian's minimum capital
+requirements, internal capital targets, and capital planning process.
+
+Basel III strengthened bank capital requirements following the 2008 financial
+crisis, requiring higher quality capital, better risk coverage, and introduction
+of a leverage ratio and liquidity requirements.
+
+=============================================================================
+SECTION 1: CAPITAL COMPONENTS
+=============================================================================
+
+1.1 COMMON EQUITY TIER 1 (CET1) CAPITAL
+
+CET1 is the highest quality form of bank capital — the "purest" form of loss-
+absorbing capital. It consists of:
+
+  Components INCLUDED in CET1:
+    - Common stock/ordinary shares (fully paid-up)
+    - Retained earnings
+    - Accumulated other comprehensive income (AOCI)
+    - Other disclosed reserves
+    - Common stock issued by consolidated subsidiaries that qualifies as CET1
+
+  Components DEDUCTED from CET1:
+    - Goodwill and other intangible assets (net of deferred tax liabilities)
+    - Deferred tax assets that rely on future profitability exceeding a threshold
+    - Gains on sale related to securitization transactions
+    - Defined benefit pension fund net assets
+    - Investments in own CET1 instruments (buybacks held as treasury stock)
+
+1.2 ADDITIONAL TIER 1 (AT1) CAPITAL
+
+AT1 capital provides additional loss-absorption capacity. It consists of instruments
+that are:
+    - Subordinated to deposits and general creditors
+    - Fully discretionary and non-cumulative dividends/coupons
+    - Neither secured nor guaranteed by the issuing bank
+    - Perpetual (no maturity date) or minimum maturity of 5 years
+
+  Primary AT1 instruments: Additional Tier 1 hybrid capital instruments
+  (e.g., perpetual non-cumulative preferred stock, contingent convertible bonds
+  that trigger conversion to equity when CET1 falls below a specified threshold).
+
+1.3 TIER 2 (T2) CAPITAL
+
+Tier 2 capital is supplementary capital providing additional loss absorption on
+a gone-concern basis. It includes:
+    - Certain subordinated debt instruments with original maturity of at least 5 years
+    - General loan loss provisions (limited to 1.25% of risk-weighted assets)
+    - Tier 2 minority interests
+
+  Tier 2 instruments must not have credit-sensitive features (e.g., step-up coupons
+  tied to the bank's credit rating) that incentivize early redemption.
+
+=============================================================================
+SECTION 2: MINIMUM CAPITAL REQUIREMENTS
+=============================================================================
+
+2.1 RISK-BASED CAPITAL REQUIREMENTS
+
+Basel III establishes the following MINIMUM capital ratios:
+
+  | Capital Measure                    | Minimum Ratio |
+  |------------------------------------|---------------|
+  | Common Equity Tier 1 (CET1) Ratio  | 4.5%          |
+  | Tier 1 Capital Ratio               | 6.0%          |
+  | Total Capital Ratio                | 8.0%          |
+
+  These ratios are calculated as a percentage of Risk-Weighted Assets (RWA).
+
+  Risk-Weighted Assets (RWA): The total of a bank's assets and off-balance sheet
+  exposures, each weighted by its associated credit risk. For example:
+    - Cash and government securities: 0% risk weight
+    - Residential mortgages (fully secured): 50% risk weight
+    - Commercial loans: 100% risk weight
+    - Unsecured consumer loans: 75% risk weight (standardized approach)
+
+2.2 CAPITAL CONSERVATION BUFFER
+
+Above the minimum requirements, banks must hold a capital conservation buffer
+of 2.5% of RWA, composed entirely of CET1 capital. This brings the effective
+CET1 minimum to 7.0% for capital conservation purposes.
+
+When a bank's CET1 ratio falls into the conservation buffer zone (between 4.5%
+and 7.0%), automatic restrictions on capital distributions are triggered:
+
+  | CET1 Ratio (above minimum) | Max. Distribution Ratio |
+  |----------------------------|------------------------|
+  | 4.5% – 5.125%              | 0% (no distributions)  |
+  | 5.125% – 5.75%             | 20% of earnings        |
+  | 5.75% – 6.375%             | 40% of earnings        |
+  | 6.375% – 7.0%              | 60% of earnings        |
+  | Above 7.0%                 | No restriction         |
+
+Capital distributions include dividends, share buybacks, and discretionary bonuses
+to senior executives.
+
+2.3 COUNTERCYCLICAL CAPITAL BUFFER (CCyB)
+
+The countercyclical buffer ranges from 0% to 2.5% of RWA, set by national
+regulators based on credit cycle conditions. The Federal Reserve sets the U.S.
+CCyB rate; Meridian must monitor and plan for changes quarterly.
+Current U.S. CCyB rate: 0% (as of Q1 2026).
+
+2.4 G-SIB / D-SIB SURCHARGE
+
+Meridian Bank is classified as a Domestic Systemically Important Bank (D-SIB)
+under the Federal Reserve's enhanced prudential standards. Meridian's current
+D-SIB surcharge: 1.0% CET1. This brings Meridian's effective minimum CET1
+requirement to 8.0% (4.5% minimum + 2.5% conservation buffer + 1.0% D-SIB surcharge).
+
+=============================================================================
+SECTION 3: LEVERAGE RATIO
+=============================================================================
+
+The Basel III leverage ratio is a non-risk-based backstop to the risk-weighted
+capital requirements. It prevents excessive leverage regardless of the risk
+weighting of assets.
+
+  Minimum Leverage Ratio: 3% of Tier 1 capital to total leverage exposure
+  (total exposure includes on-balance sheet assets plus off-balance sheet items).
+
+For D-SIBs like Meridian Bank, the enhanced leverage ratio applies:
+  - U.S. requirement for D-SIBs: 5% at the consolidated holding company level
+  - Insured depository subsidiaries: 6% supplementary leverage ratio
+
+=============================================================================
+SECTION 4: LIQUIDITY REQUIREMENTS
+=============================================================================
+
+4.1 LIQUIDITY COVERAGE RATIO (LCR)
+
+The LCR requires banks to hold sufficient high-quality liquid assets (HQLA) to
+cover total net cash outflows over a 30-day stress scenario.
+
+  Minimum LCR: 100%
+  LCR = HQLA ÷ Total Net Cash Outflows (30-day stress) ≥ 100%
+
+HQLA Classification:
+  - Level 1 HQLA (0% haircut): Central bank reserves, government bonds with 0%
+    risk weight, central bank bills
+  - Level 2A HQLA (15% haircut): Government/GSE bonds with 20% risk weight,
+    corporate bonds rated AA- or higher
+  - Level 2B HQLA (50% haircut): Equities in major indices, corporate bonds
+    rated BBB- to A+, residential MBS
+
+4.2 NET STABLE FUNDING RATIO (NSFR)
+
+The NSFR requires banks to maintain sufficient stable funding to cover their
+stable funding needs over a one-year horizon.
+
+  Minimum NSFR: 100%
+  NSFR = Available Stable Funding (ASF) ÷ Required Stable Funding (RSF) ≥ 100%
+
+=============================================================================
+SECTION 5: INTERNAL CAPITAL TARGETS AND ICAAP
+=============================================================================
+
+5.1 INTERNAL CAPITAL ADEQUACY ASSESSMENT PROCESS (ICAAP)
+
+Meridian conducts an annual ICAAP to assess whether its capital is adequate to
+cover all material risks, including those not captured in Pillar 1 minimum
+requirements. The ICAAP covers:
+  - Credit risk (including concentration risk and climate risk)
+  - Market risk
+  - Operational risk (including cyber risk)
+  - Interest rate risk in the banking book (IRRBB)
+  - Liquidity risk
+  - Business and strategic risk
+  - Reputational risk
+
+5.2 MERIDIAN'S INTERNAL CAPITAL TARGETS
+
+Meridian's Board has approved internal capital targets above the regulatory
+minimums to maintain a buffer against economic stress:
+
+  | Capital Measure  | Regulatory Minimum | Meridian Target |
+  |-----------------|-------------------|-----------------|
+  | CET1 Ratio       | 8.0%              | 11.5%           |
+  | Tier 1 Ratio     | 9.5%              | 13.0%           |
+  | Total Capital    | 11.5%             | 15.0%           |
+  | Leverage Ratio   | 5.0%              | 6.5%            |
+
+5.3 CAPITAL REPORTING
+
+Capital ratios are calculated and reported quarterly in Meridian's Call Report
+(FFIEC 031) submitted to the Federal Reserve and OCC. Capital ratios are
+disclosed publicly in Meridian's Pillar 3 disclosure (annual).
+
+Capital triggers for escalation to the Board Risk Committee:
+  - CET1 below 10.5% (150bp above internal target): Executive notification
+  - CET1 below 10.0% (100bp above regulatory minimum): Board notification, RCP activation
+  - CET1 approaching 8.0% regulatory minimum: Recovery plan execution
+
+=============================================================================
+CONTACT
+=============================================================================
+
+Chief Risk Officer: cro@meridianbank.internal
+Capital Planning Team: capital-planning@meridianbank.internal
+Regulatory Reporting: reg-reporting@meridianbank.internal

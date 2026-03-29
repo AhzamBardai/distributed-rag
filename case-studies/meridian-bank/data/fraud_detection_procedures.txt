@@ -1,0 +1,193 @@
+MERIDIAN BANK — FRAUD DETECTION AND RESPONSE PROCEDURES
+Policy Number: OPS-FRAUD-004 | Version: 2.3
+Effective Date: February 1, 2026 | Review Date: January 31, 2027
+Owner: Fraud Risk Management | Approved By: Chief Risk Officer
+
+=============================================================================
+PURPOSE
+=============================================================================
+
+This document establishes Meridian Bank's procedures for detecting, investigating,
+and responding to fraud across all business lines including retail banking, commercial
+banking, payments, and digital channels. Fraud causes direct financial losses,
+reputational damage, and regulatory exposure. Meridian's fraud program is governed
+by the FFIEC Authentication Guidance, Regulation E (electronic fund transfers),
+Regulation Z (credit), and Meridian's Zero Tolerance Fraud Policy.
+
+=============================================================================
+SECTION 1: FRAUD DETECTION SYSTEMS
+=============================================================================
+
+1.1 REAL-TIME TRANSACTION MONITORING
+
+Meridian employs a layered fraud detection system that evaluates transactions in
+real-time across multiple signals:
+
+  Rule-Based Engine:
+    - Velocity checks: Flags transactions exceeding predefined frequency thresholds
+      (e.g., more than 5 card-not-present transactions within 60 minutes)
+    - Geography rules: Flags transactions where consecutive transactions occur in
+      geographically impossible locations (e.g., card used in NYC and London within 1 hour)
+    - Amount rules: Flags first-time large transactions or transactions exceeding
+      3 standard deviations from a customer's historical average
+    - High-risk merchant categories: Enhanced scrutiny for cryptocurrency exchanges,
+      gambling sites, and money service businesses
+
+  Machine Learning Models:
+    - Behavioral biometrics: Analyzes typing speed, mouse patterns, and device
+      orientation to detect account takeover fraud
+    - Anomaly detection: Unsupervised learning identifies unusual session behavior
+      compared to the customer's 90-day behavioral baseline
+    - Graph neural network: Detects fraud rings by analyzing transaction networks
+      across multiple accounts to identify coordinated fraud patterns
+
+  Device Intelligence:
+    - Device fingerprinting and device ID matching
+    - VPN/proxy/TOR detection
+    - New device alerts with step-up authentication
+
+1.2 FRAUD ALERT TIERS
+
+  Tier 1 — Automatic Block:
+    Transactions that score above the automatic decline threshold are declined
+    in real-time without customer notification. Examples: synthetic identity
+    indicators, confirmed stolen card BIN ranges.
+
+  Tier 2 — Step-Up Authentication:
+    Transactions that score in the elevated risk range trigger step-up
+    authentication (OTP via SMS, email, or authenticator app). If authentication
+    fails within 5 minutes, transaction is declined.
+
+  Tier 3 — Manual Review Queue:
+    Transactions that score below Tier 2 but above the review threshold are
+    placed in the manual review queue for investigation within 4 business hours.
+
+  Tier 4 — Post-Transaction Monitoring:
+    Lower-risk transactions are processed and monitored for subsequent patterns
+    that may indicate fraud identified only in retrospect.
+
+=============================================================================
+SECTION 2: FRAUD INVESTIGATION PROCEDURES
+=============================================================================
+
+2.1 INITIAL FRAUD REPORT
+
+Fraud reports may originate from:
+  - Customer report (via online banking, mobile app, branch, or call center)
+  - Internal alert from fraud detection system
+  - Referral from AML/BSA team (for cases with potential criminal activity overlay)
+  - Law enforcement notification
+
+All fraud reports must be logged in the Fraud Case Management System within
+2 business hours of receipt. The logging must capture:
+  - Date/time of report
+  - Customer account number and customer ID
+  - Disputed transaction(s): date, amount, merchant, channel
+  - How the fraud was allegedly committed (if known)
+  - Assigned investigator
+
+2.2 INVESTIGATION TIMELINE AND STANDARDS
+
+For consumer accounts, Regulation E establishes the following timelines:
+
+  Provisional Credit:
+    - Meridian must provision credit to the customer's account within 5 business
+      days of receiving a written claim of unauthorized electronic fund transfer
+    - The 5-day timeline extends to 10 business days for new accounts
+      (accounts open fewer than 30 days)
+    - Provisional credit must be provided before the investigation is complete
+      if the investigation will take more than 5 business days
+
+  Investigation Deadline:
+    - Investigations must be completed within 45 calendar days of the claim
+    - The 45-day limit extends to 90 days for POS transactions and transactions
+      initiated outside the U.S.
+
+  Written Resolution Notice:
+    - Meridian must notify the customer in writing of the investigation outcome
+      within 3 business days of completing the investigation
+    - If fraud is confirmed: the provisional credit becomes permanent
+    - If fraud is denied: the provisional credit is reversed, and the customer
+      must be notified of the reason and their right to request supporting documents
+
+2.3 BUSINESS ACCOUNT FRAUD
+
+Business accounts are not protected by Regulation E. Liability is governed by
+the Uniform Commercial Code (UCC) Article 4A for wire transfers and the Deposit
+Account Agreement for other transactions. Meridian's duty of care standard:
+  - Meridian is liable for unauthorized transactions only if the bank failed to
+    follow commercially reasonable security procedures
+  - Customers are liable for unauthorized transactions if the customer failed to
+    review statements within 30 days and report unauthorized transactions
+
+2.4 ACCOUNT TAKEOVER (ATO) RESPONSE
+
+When an account takeover is suspected or confirmed:
+  Step 1: Immediately freeze the account (prevent further transactions)
+  Step 2: Reset all authentication credentials (password, MFA, security questions)
+  Step 3: Lock out all active sessions
+  Step 4: Contact the customer through a verified out-of-band channel
+  Step 5: Conduct a full account audit for unauthorized transactions within 24 hours
+  Step 6: Issue new card/account numbers as appropriate
+  Step 7: Document the attack vector for threat intelligence
+
+=============================================================================
+SECTION 3: CHARGEBACK AND DISPUTE MANAGEMENT
+=============================================================================
+
+3.1 CARD NETWORK CHARGEBACK PROCESS
+
+When a customer disputes a card transaction:
+  - Meridian (as issuing bank) may file a chargeback with the card network
+    (Visa, Mastercard) on the customer's behalf
+  - Chargeback must be filed within the card network's timeframe:
+    Visa: 120 calendar days from transaction date
+    Mastercard: 120 calendar days from transaction date
+
+3.2 CHARGEBACK REASON CODES
+
+Common chargeback reason codes and their implications:
+  - Fraud / Card Not Present: Most common; bank must provide evidence of customer
+    authorization if merchant challenges
+  - Merchandise Not Received: Requires evidence of delivery
+  - Credit Not Processed: Requires evidence of refund processing
+  - Duplicate Transaction: Requires clearing records showing single authorization
+
+3.3 FRIENDLY FRAUD
+
+Where investigation reveals the customer's chargeback claim appears fraudulent
+(customer received goods/services but still disputed):
+  - Document findings thoroughly before declining the claim
+  - Pattern analysis: Customers with 3+ friendly fraud incidents in 12 months
+    may be exited from the bank per Meridian's Customer Exit Policy
+  - No SAR filing solely for friendly fraud, but patterns may contribute to
+    broader AML monitoring
+
+=============================================================================
+SECTION 4: EXTERNAL REPORTING
+=============================================================================
+
+4.1 SUSPICIOUS ACTIVITY REPORT (SAR) CROSSOVER
+
+Fraud investigations that reveal potential money laundering, structuring, or
+other BSA violations must be referred to the AML Compliance team for SAR
+consideration. Fraud losses exceeding $5,000 where a suspect is identified
+(or $25,000 with no identified suspect) are presumptive SAR candidates.
+
+4.2 LAW ENFORCEMENT REFERRAL
+
+Fraud cases involving losses exceeding $25,000 must be reviewed by Legal and
+Fraud Risk Management for potential FBI or Secret Service referral. Meridian
+cooperates with all law enforcement subpoenas, warrants, and court orders.
+
+4.3 NETWORK REPORTING
+
+Confirmed fraud on card products must be reported to Visa/Mastercard within
+required timeframes for inclusion in fraud intelligence sharing programs.
+
+=============================================================================
+CONTACT
+=============================================================================
+
+Fraud Risk Management: fraud@meridianbank.internal (24/7 hotline: x5999)
+Legal Department: legal@meridianbank.internal

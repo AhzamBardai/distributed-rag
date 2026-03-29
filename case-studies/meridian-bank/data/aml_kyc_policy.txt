@@ -1,0 +1,226 @@
+MERIDIAN BANK — ANTI-MONEY LAUNDERING AND KNOW YOUR CUSTOMER POLICY
+Policy Number: CMP-AML-001 | Version: 4.2
+Effective Date: January 1, 2026 | Review Date: December 31, 2026
+Owner: BSA/AML Compliance Officer | Approved By: Board of Directors
+
+=============================================================================
+PURPOSE AND SCOPE
+=============================================================================
+
+This policy establishes Meridian Bank's Anti-Money Laundering (AML) and Know Your
+Customer (KYC) program as required by the Bank Secrecy Act (BSA), the USA PATRIOT
+Act, FinCEN regulations (31 CFR Part 1020), and FFIEC examination guidance.
+
+This policy applies to all Meridian Bank employees, contractors, and third-party
+agents who interact with customers, process transactions, or have access to customer
+account information.
+
+=============================================================================
+SECTION 1: KNOW YOUR CUSTOMER (KYC) / CUSTOMER IDENTIFICATION PROGRAM (CIP)
+=============================================================================
+
+1.1 CUSTOMER IDENTIFICATION REQUIREMENTS
+
+Prior to opening any account, Meridian Bank must collect and verify the following
+information from all customers:
+
+For Individual Customers:
+  - Full legal name (as it appears on government-issued ID)
+  - Date of birth
+  - Residential address (P.O. Box alone is not acceptable)
+  - Tax Identification Number (Social Security Number for U.S. persons;
+    passport number, alien ID, or other government-issued ID for non-U.S. persons)
+
+For Business Customers (Legal Entities):
+  - Legal entity name
+  - Principal place of business address
+  - Employer Identification Number (EIN)
+  - Entity type and state of incorporation/formation
+
+1.2 IDENTITY VERIFICATION
+
+Documentary Verification (Preferred):
+  - Unexpired government-issued photo ID (passport, driver's license, state ID)
+  - For businesses: Articles of Incorporation, Certificate of Good Standing,
+    or equivalent formation documents from the jurisdiction of formation
+
+Non-Documentary Verification (when documentary is unavailable):
+  - Credit bureau checks, public database searches, or reference checks
+  - Written explanation for why documentary verification was not possible
+    must be retained in the customer file
+
+Verification must be completed before a new account becomes operational.
+A 30-day grace period is permitted for certain account types with enhanced
+monitoring during the grace period.
+
+1.3 BENEFICIAL OWNERSHIP REQUIREMENTS (FinCEN Rule, 31 CFR 1010.230)
+
+For all legal entity customers, Meridian must identify and verify the identity of:
+
+  Ownership Prong: Each natural person who owns, directly or indirectly, 25% or
+  more of the equity interests of the legal entity customer.
+
+  Control Prong: One individual who has significant responsibility to control,
+  manage, or direct the legal entity customer (e.g., CEO, CFO, COO, Managing
+  Member, General Partner, President, or equivalent).
+
+Beneficial ownership information must be collected on a Meridian-approved
+certification form signed by the legal entity customer at account opening
+and updated within 30 days of any material change in beneficial ownership.
+
+1.4 ENHANCED DUE DILIGENCE (EDD)
+
+EDD is required for the following customer categories:
+  - Politically Exposed Persons (PEPs) and their close associates/family members
+  - Non-resident aliens
+  - Customers from FATF high-risk jurisdictions (refer to current FATF list)
+  - Money Service Businesses (MSBs) and cryptocurrency exchanges
+  - Non-bank financial institutions
+  - Private banking accounts with balances exceeding $1,000,000
+  - Customers with complex ownership structures (3+ layers)
+
+EDD must include:
+  - Senior management approval for account opening
+  - Purpose and nature of the business relationship
+  - Source of funds and source of wealth
+  - Expected account activity (transaction types, volumes, geographies)
+  - Annual review of the account relationship
+
+=============================================================================
+SECTION 2: TRANSACTION MONITORING
+=============================================================================
+
+2.1 AUTOMATED MONITORING SYSTEM
+
+Meridian Bank uses a risk-based automated transaction monitoring system that
+analyzes customer transactions against expected behavior patterns, peer groups,
+and known money laundering typologies.
+
+Monitoring covers:
+  - Wire transfers (domestic and international)
+  - Cash transactions
+  - ACH transactions above threshold
+  - Check transactions above threshold
+  - Cryptocurrency-to-fiat conversions (for accounts with this activity)
+
+2.2 CURRENCY TRANSACTION REPORTS (CTRs)
+
+A Currency Transaction Report (FinCEN Form 112) must be filed for:
+  - Any cash transaction (deposit, withdrawal, exchange, or other payment)
+    exceeding $10,000 in a single business day, whether in one or multiple
+    transactions. This includes transactions that are "structured" to avoid
+    the $10,000 threshold (structuring is itself a federal crime under 31 U.S.C. 5324).
+
+CTRs must be filed with FinCEN within 15 calendar days of the transaction.
+Records of filed CTRs must be retained for 5 years.
+
+2.3 SUSPICIOUS ACTIVITY REPORTS (SARs)
+
+A Suspicious Activity Report (FinCEN Form 111) must be filed when Meridian Bank
+knows, suspects, or has reason to suspect that:
+  (a) A transaction involves funds from illegal activity;
+  (b) A transaction is designed to evade BSA reporting requirements;
+  (c) A transaction lacks a lawful purpose or is not the type of transaction
+      the customer would normally conduct;
+  (d) The bank is being used to facilitate criminal activity.
+
+SAR FILING THRESHOLD:
+  - Transactions involving $5,000 or more for an identified suspect
+  - Transactions involving $25,000 or more where no suspect can be identified
+
+SAR FILING DEADLINE:
+  SARs must be filed within 30 calendar days of initial detection of facts that
+  warrant a filing. A 30-day extension (to 60 days total) may be requested if
+  no suspect has been identified and additional investigation is underway.
+
+SAR CONFIDENTIALITY:
+  The existence of a SAR filing is strictly confidential. Employees must not
+  inform the subject of the SAR that a report has been or will be filed.
+  "Tipping off" a SAR subject is a federal crime under 31 U.S.C. 5318(g)(2).
+
+2.4 SAR ESCALATION PROCESS
+
+  Step 1: Front-line employee or automated system flags suspicious activity
+  Step 2: Activity is reviewed by the employee's supervisor within 2 business days
+  Step 3: If supervisor concurs, a SAR referral is submitted to the AML Compliance
+          team within 5 business days of initial detection
+  Step 4: AML Compliance team conducts enhanced investigation
+  Step 5: BSA/AML Compliance Officer makes final SAR filing determination
+  Step 6: SAR is filed on FinCEN BSA E-Filing system
+  Step 7: Activity is documented in AML case management system
+
+SAR DECISION NOT TO FILE: If the BSA/AML Compliance Officer determines a SAR
+is not warranted, the rationale must be documented in writing and retained.
+
+=============================================================================
+SECTION 3: HIGH-RISK INDICATORS AND RED FLAGS
+=============================================================================
+
+The following are examples of red flags that should trigger enhanced review
+or SAR consideration. This list is not exhaustive.
+
+Cash-Related Red Flags:
+  - Customer makes multiple cash deposits below $10,000 (possible structuring)
+  - Customer exchanges large quantities of small-denomination bills for
+    large-denomination bills without apparent business reason
+  - Customer frequently deposits cash followed immediately by wire transfers
+
+Wire Transfer Red Flags:
+  - Unexpected large wire transfers inconsistent with the customer's profile
+  - Multiple wire transfers to the same beneficiary from different accounts
+  - Wire transfers to/from high-risk jurisdictions (FATF blacklist/greylist)
+  - Round-dollar wire transfers with no apparent business purpose
+
+Customer Behavior Red Flags:
+  - Customer is reluctant to provide information required for account opening
+  - Customer provides inconsistent or false information
+  - Customer attempts to open accounts in multiple names
+  - Customer requests unusual secrecy about transactions
+
+=============================================================================
+SECTION 4: OFAC AND SANCTIONS SCREENING
+=============================================================================
+
+All new customers, beneficial owners, and transaction counterparties must be
+screened against the OFAC Specially Designated Nationals and Blocked Persons (SDN)
+list and all applicable sanctions programs.
+
+Screening is performed:
+  - At account opening
+  - At each transaction (automated, for wire transfers and ACH)
+  - Daily batch screening of the entire customer portfolio against updated OFAC lists
+
+If a match is found (or there is a "reasonable match"):
+  - The transaction must be blocked immediately and the funds frozen
+  - A blocking report must be submitted to OFAC within 10 business days
+  - The OFAC Compliance Officer must be notified immediately
+
+False positive matches must be documented with the reason for clearance.
+
+=============================================================================
+SECTION 5: RECORDKEEPING
+=============================================================================
+
+The following records must be retained for the periods specified:
+
+  - CIP records (identification documents, verification methods): 5 years after
+    account closure
+  - Beneficial ownership certification forms: 5 years after account closure
+  - CTR filings: 5 years from filing date
+  - SAR filings and supporting documentation: 5 years from filing date
+  - Wire transfer records: 5 years
+  - OFAC screening records: 5 years
+
+=============================================================================
+TRAINING AND ACCOUNTABILITY
+=============================================================================
+
+All employees must complete BSA/AML training annually. New employees must complete
+training within 30 days of hire. Training records are maintained by Human Resources
+and provided to examiners upon request.
+
+Employees who fail to report suspicious activity or who tip off SAR subjects are
+subject to disciplinary action up to and including termination and personal
+criminal liability.
+
+BSA/AML Compliance Officer: aml-compliance@meridianbank.internal

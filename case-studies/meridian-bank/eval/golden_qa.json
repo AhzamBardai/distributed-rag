@@ -1,0 +1,82 @@
+[
+  {
+    "id": "mb_001",
+    "question": "What information must we collect from individual customers under our KYC Customer Identification Program?",
+    "ground_truth_answer": "Full legal name, date of birth, residential address (P.O. Box alone not acceptable), and Tax Identification Number (SSN for U.S. persons or government-issued ID for non-U.S. persons).",
+    "relevant_doc_ids": [],
+    "topic": "aml_kyc",
+    "retrieval_difficulty": "medium"
+  },
+  {
+    "id": "mb_002",
+    "question": "What are the SAR filing thresholds and deadlines for suspicious transactions?",
+    "ground_truth_answer": "SAR must be filed for transactions of $5,000 or more with an identified suspect, or $25,000 or more with no identified suspect. Must be filed within 30 calendar days of initial detection, extendable to 60 days if no suspect is identified.",
+    "relevant_doc_ids": [],
+    "topic": "aml_kyc",
+    "retrieval_difficulty": "medium"
+  },
+  {
+    "id": "mb_003",
+    "question": "What is Meridian Bank's minimum CET1 capital ratio requirement including all buffers?",
+    "ground_truth_answer": "8.0% effective minimum: 4.5% regulatory minimum + 2.5% capital conservation buffer + 1.0% D-SIB surcharge. Meridian's internal target is 11.5%.",
+    "relevant_doc_ids": [],
+    "topic": "basel_iii",
+    "retrieval_difficulty": "hard"
+  },
+  {
+    "id": "mb_004",
+    "question": "Within what timeframe must we notify the supervisory authority of a personal data breach, and what must the notification include?",
+    "ground_truth_answer": "Within 72 hours of becoming aware of a notifiable breach. Must include the nature of the breach, DPO contact details, likely consequences, and measures taken or proposed to address the breach.",
+    "relevant_doc_ids": [],
+    "topic": "gdpr",
+    "retrieval_difficulty": "easy"
+  },
+  {
+    "id": "mb_005",
+    "question": "How long must we retain Currency Transaction Reports (CTRs) and Suspicious Activity Reports (SARs)?",
+    "ground_truth_answer": "Both CTRs and SARs must be retained for 5 years from the filing date, as required by BSA 31 CFR 1010/1020.",
+    "relevant_doc_ids": [],
+    "topic": "data_retention",
+    "retrieval_difficulty": "easy"
+  },
+  {
+    "id": "mb_006",
+    "question": "What are the PCI DSS password requirements for user accounts with access to the cardholder data environment?",
+    "ground_truth_answer": "Minimum 12 characters; must contain uppercase, lowercase, numeric, and special characters; must not match any of the last 4 passwords; must be changed every 90 days for privileged accounts; account locked after 6 failed attempts within 30 minutes.",
+    "relevant_doc_ids": [],
+    "topic": "pci_dss",
+    "retrieval_difficulty": "medium"
+  },
+  {
+    "id": "mb_007",
+    "question": "Under Regulation E, how quickly must we provide provisional credit to a customer disputing an unauthorized electronic fund transfer?",
+    "ground_truth_answer": "Within 5 business days of receiving the written claim (10 business days for accounts open fewer than 30 days). The full investigation must be completed within 45 calendar days.",
+    "relevant_doc_ids": [],
+    "topic": "fraud",
+    "retrieval_difficulty": "hard"
+  },
+  {
+    "id": "mb_008",
+    "question": "Can a customer exercise their right to erasure to delete their account records if they are required for AML compliance?",
+    "ground_truth_answer": "No. The right to erasure does not apply where processing is necessary for compliance with a legal obligation such as AML recordkeeping. Meridian must document the basis for retaining data when responding to the erasure request.",
+    "relevant_doc_ids": [],
+    "topic": "gdpr",
+    "retrieval_difficulty": "hard"
+  },
+  {
+    "id": "mb_009",
+    "question": "What happens to dividends and share buybacks when our CET1 ratio falls between 4.5% and 5.125%?",
+    "ground_truth_answer": "When CET1 falls between 4.5% and 5.125% (within the conservation buffer zone), no capital distributions are permitted — 0% of earnings may be distributed.",
+    "relevant_doc_ids": [],
+    "topic": "basel_iii",
+    "retrieval_difficulty": "hard"
+  },
+  {
+    "id": "mb_010",
+    "question": "What sensitive authentication data must never be stored after a card transaction is authorized?",
+    "ground_truth_answer": "Full track data (magnetic stripe or chip equivalent), Card Verification Code (CVV2/CVC2), and PIN or PIN block must never be stored after authorization. This is a critical PCI DSS violation if found.",
+    "relevant_doc_ids": [],
+    "topic": "pci_dss",
+    "retrieval_difficulty": "easy"
+  }
+]
