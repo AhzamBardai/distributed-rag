@@ -209,6 +209,11 @@ def run_worker() -> None:
             if err is not None:
                 if err.code() == KafkaError._PARTITION_EOF:
                     continue
+                # Topic not yet created (auto-create lag); back off and let ingestion publish first
+                if err.code() == KafkaError.UNKNOWN_TOPIC_OR_PART:
+                    logger.warning("topic_not_ready", topic=KafkaTopic.DOCUMENTS_RAW)
+                    time.sleep(2)
+                    continue
                 raise KafkaException(err)
             try:
                 _process_message(msg, dense_model, sparse_model, qdrant, redis_client)
