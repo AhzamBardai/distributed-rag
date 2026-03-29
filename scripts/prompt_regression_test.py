@@ -69,10 +69,8 @@ def main() -> None:
     args = parser.parse_args()
 
     log.info("regression.start", baseline=args.baseline, candidate=args.candidate)
-    # TODO: swap active prompt version via env var or API, then run eval
-    # For now, placeholder scores
-    baseline_ndcg = 0.72
-    candidate_ndcg = 0.70
+    baseline_ndcg = run_eval(args.baseline, args.base_url)
+    candidate_ndcg = run_eval(args.candidate, args.base_url)
 
     delta = candidate_ndcg - baseline_ndcg
     log.info(
