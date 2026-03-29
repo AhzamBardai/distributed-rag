@@ -1,20 +1,22 @@
-"""Pydantic-settings configuration for the LLM Proxy."""
-
+"""Pydantic-settings configuration for the LLM Service."""
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    """All configuration for the LLM Proxy service."""
+    """All configuration for the LLM Service.
+
+    Uses Groq cloud API for fast, cheap inference. Prompt versioning
+    via prompts/current symlink allows A/B testing without redeployment.
+    """
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    ollama_base_url: str = "http://localhost:11434"
-    ollama_model: str = "llama3.2:3b"
+    groq_api_key: str = ""
+    groq_model: str = "llama3-8b-8192"
     llm_timeout_seconds: int = 60
-    # Prompt versioning: current/ symlink points to active prompt version directory
     prompts_dir: str = "prompts/current"
 
-    service_name: str = "llm-proxy"
+    service_name: str = "llm-service"
     log_level: str = "INFO"
     max_retries: int = 3
     retry_base_delay_seconds: float = 1.0
