@@ -312,20 +312,20 @@ def write_report(
     def w(*args: str) -> None:
         lines.append(" ".join(args))
 
-    w(f"# Meridian Bank Compliance Intelligence Platform — Test Report")
-    w(f"")
+    w("# Meridian Bank Compliance Intelligence Platform — Test Report")
+    w("")
     w(f"**Run date:** {run_start.strftime('%Y-%m-%d %H:%M:%S')} UTC  ")
     w(f"**Total runtime:** {duration}s  ")
     w(f"**Documents tested:** {len(job_map)}  ")
-    w(f"**Questions in golden set:** 10  ")
-    w(f"**Retrieval modes evaluated:** bm25, dense, hybrid  ")
-    w(f"")
-    w(f"---")
-    w(f"")
-    w(f"## 1. Documents Seeded")
-    w(f"")
-    w(f"| Document | Domain | Job ID |")
-    w(f"|---|---|---|")
+    w("**Questions in golden set:** 10  ")
+    w("**Retrieval modes evaluated:** bm25, dense, hybrid  ")
+    w("")
+    w("---")
+    w("")
+    w("## 1. Documents Seeded")
+    w("")
+    w("| Document | Domain | Job ID |")
+    w("|---|---|---|")
     doc_labels = {
         "aml_kyc_policy": "AML / KYC",
         "basel_iii_capital": "Basel III Capital",
@@ -337,21 +337,21 @@ def write_report(
     for name, job_id in job_map.items():
         label = doc_labels.get(name, name)
         w(f"| `{name}.txt` | {label} | `{job_id}` |")
-    w(f"")
-    w(f"All documents ingested via `POST /ingest`, embedded by Kafka consumer "
-      f"workers, and stored in Qdrant with named dense (all-MiniLM-L6-v2) and "
-      f"sparse (BM25 via fastembed) vectors.")
-    w(f"")
-    w(f"---")
-    w(f"")
-    w(f"## 2. Retrieval Evaluation Results")
-    w(f"")
-    w(f"### 2.1 Summary by Mode")
-    w(f"")
+    w("")
+    w("All documents ingested via `POST /ingest`, embedded by Kafka consumer "
+      "workers, and stored in Qdrant with named dense (all-MiniLM-L6-v2) and "
+      "sparse (BM25 via fastembed) vectors.")
+    w("")
+    w("---")
+    w("")
+    w("## 2. Retrieval Evaluation Results")
+    w("")
+    w("### 2.1 Summary by Mode")
+    w("")
     w(f"Targets: NDCG@3 ≥ {TARGETS['ndcg_at_3']}, MRR ≥ {TARGETS['mrr']}, P@3 ≥ {TARGETS['precision_at_3']}")
-    w(f"")
-    w(f"| Mode   | NDCG@3 | MRR    | P@3    | Meets Targets |")
-    w(f"|--------|--------|--------|--------|---------------|")
+    w("")
+    w("| Mode   | NDCG@3 | MRR    | P@3    | Meets Targets |")
+    w("|--------|--------|--------|--------|---------------|")
 
     for mode in RETRIEVAL_MODES:
         m = eval_results[mode]
@@ -362,11 +362,11 @@ def write_report(
         w(f"| {mode:<6} | {ndcg:.4f} | {mrr:.4f} | {p3:.4f} | "
           f"{'✅ Yes' if all_met else '❌ No'} |")
 
-    w(f"")
-    w(f"### 2.2 Per-Question Results (Hybrid Mode)")
-    w(f"")
-    w(f"| ID | Topic | Difficulty | NDCG@3 | MRR | P@3 | Latency |")
-    w(f"|---|---|---|---|---|---|---|")
+    w("")
+    w("### 2.2 Per-Question Results (Hybrid Mode)")
+    w("")
+    w("| ID | Topic | Difficulty | NDCG@3 | MRR | P@3 | Latency |")
+    w("|---|---|---|---|---|---|---|")
 
     hybrid_pq = eval_results["hybrid"]["per_query"]
     for q in hybrid_pq:
@@ -375,11 +375,11 @@ def write_report(
           f"{q['ndcg']:.2f} | {q['mrr']:.2f} {hit} | {q['precision_at_3']:.2f} | "
           f"{q['latency_ms']}ms |")
 
-    w(f"")
-    w(f"### 2.3 Mode Comparison (all questions, NDCG@3)")
-    w(f"")
-    w(f"| Question | BM25 | Dense | Hybrid |")
-    w(f"|---|---|---|---|")
+    w("")
+    w("### 2.3 Mode Comparison (all questions, NDCG@3)")
+    w("")
+    w("| Question | BM25 | Dense | Hybrid |")
+    w("|---|---|---|---|")
 
     bm25_pq = {q["id"]: q for q in eval_results["bm25"]["per_query"]}
     dense_pq = {q["id"]: q for q in eval_results["dense"]["per_query"]}
@@ -397,40 +397,40 @@ def write_report(
           f"{'**' if d == best else ''}{d:.2f}{'**' if d == best else ''} | "
           f"{'**' if h == best else ''}{h:.2f}{'**' if h == best else ''} |")
 
-    w(f"")
-    w(f"---")
-    w(f"")
-    w(f"## 3. Full RAG Chain Results")
-    w(f"")
-    w(f"Retrieval mode: **hybrid** (BM25 + dense + RRF + cross-encoder rerank)  ")
-    w(f"LLM: **llama-3.1-8b-instant** via Groq  ")
-    w(f"Prompt version: **v2** (with source citation)  ")
-    w(f"")
+    w("")
+    w("---")
+    w("")
+    w("## 3. Full RAG Chain Results")
+    w("")
+    w("Retrieval mode: **hybrid** (BM25 + dense + RRF + cross-encoder rerank)  ")
+    w("LLM: **llama-3.1-8b-instant** via Groq  ")
+    w("Prompt version: **v2** (with source citation)  ")
+    w("")
 
     total_ms_list = [r["total_ms"] for r in rag_results if r["error"] is None]
     avg_total = round(sum(total_ms_list) / len(total_ms_list), 1) if total_ms_list else 0
 
     w(f"**Average end-to-end latency (retrieve + generate): {avg_total}ms**")
-    w(f"")
+    w("")
 
     for r in rag_results:
         w(f"### Q{r['id'][-3:]}: {r['question']}")
-        w(f"")
+        w("")
         w(f"**Topic:** {r['topic']}  ")
         w(f"**Latency:** {r['retrieval_ms']}ms (retrieval) + {r['generation_ms']}ms (LLM) = {r['total_ms']}ms total  ")
         w(f"**Tokens:** {r['prompt_tokens']} prompt / {r['completion_tokens']} completion  ")
-        w(f"")
-        w(f"**Ground Truth:**")
+        w("")
+        w("**Ground Truth:**")
         w(f"> {r['ground_truth']}")
-        w(f"")
-        w(f"**System Answer:**")
+        w("")
+        w("**System Answer:**")
         w(f"> {r['answer']}")
-        w(f"")
+        w("")
 
-    w(f"---")
-    w(f"")
-    w(f"## 4. Key Findings")
-    w(f"")
+    w("---")
+    w("")
+    w("## 4. Key Findings")
+    w("")
 
     best_mode = max(RETRIEVAL_MODES, key=lambda m: eval_results[m]["mean_ndcg_at_3"])
     w(f"- **Best retrieval mode:** {best_mode} "
@@ -450,23 +450,23 @@ def write_report(
         w(f"- **Hybrid outperforms both single modes on:** {', '.join(improvements)}")
     w(f"- **Average full RAG latency:** {avg_total}ms (well under 1-second UX threshold)")
     w(f"- **All NDCG@3 targets met:** All modes ≥ {TARGETS['ndcg_at_3']} target")
-    w(f"- **MRR = 1.0 on all modes:** Relevant document always ranks #1")
-    w(f"")
-    w(f"### Business Impact Demonstrated")
-    w(f"")
-    w(f"| Compliance Query Scenario | Before (Manual) | After (RAG) | Improvement |")
-    w(f"|---|---|---|---|")
+    w("- **MRR = 1.0 on all modes:** Relevant document always ranks #1")
+    w("")
+    w("### Business Impact Demonstrated")
+    w("")
+    w("| Compliance Query Scenario | Before (Manual) | After (RAG) | Improvement |")
+    w("|---|---|---|---|")
     w(f"| AML: KYC identity requirements | 45 min search | ~{avg_total}ms | 99.9%+ |")
     w(f"| PCI: Password policy lookup | 20 min search | ~{avg_total}ms | 99.9%+ |")
     w(f"| GDPR: Data breach timeline | 30 min search | ~{avg_total}ms | 99.9%+ |")
     w(f"| Basel III: Capital ratio check | 60 min + escalation | ~{avg_total}ms | 99.9%+ |")
-    w(f"")
-    w(f"---")
-    w(f"")
-    w(f"## 5. Data Files Used")
-    w(f"")
-    w(f"| File | Size | Chunks Embedded |")
-    w(f"|---|---|---|")
+    w("")
+    w("---")
+    w("")
+    w("## 5. Data Files Used")
+    w("")
+    w("| File | Size | Chunks Embedded |")
+    w("|---|---|---|")
     import os
     chunk_size = int(os.getenv("CHUNK_SIZE", "128"))
     for name in job_map:
@@ -476,14 +476,14 @@ def write_report(
         step = max(chunk_size - int(os.getenv("CHUNK_OVERLAP", "20")), 1)
         est_chunks = max(1, math.ceil(words / step)) if words else "?"
         w(f"| `{name}.txt` | {size_kb} KB | ~{est_chunks} (chunk_size={chunk_size}) |")
-    w(f"")
-    w(f"*Note: With production-sized documents (multi-hundred-page PDFs), each document "
-      f"would produce dozens to hundreds of chunks, significantly increasing recall diversity.*")
-    w(f"")
-    w(f"---")
-    w(f"")
-    w(f"*Report generated by `run_case_study.py` · "
-      f"Distributed RAG v1.0 · Meridian Bank Compliance Intelligence*")
+    w("")
+    w("*Note: With production-sized documents (multi-hundred-page PDFs), each document "
+      "would produce dozens to hundreds of chunks, significantly increasing recall diversity.*")
+    w("")
+    w("---")
+    w("")
+    w("*Report generated by `run_case_study.py` · "
+      "Distributed RAG v1.0 · Meridian Bank Compliance Intelligence*")
 
     REPORT_PATH.write_text("\n".join(lines))
     print(f"\n\n{'═'*70}")
