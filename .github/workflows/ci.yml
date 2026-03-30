@@ -27,7 +27,7 @@ jobs:
         run: mypy --strict services/ shared/ scripts/
 
       - name: Unit tests + coverage
-        run: pytest tests/unit --cov=services --cov=shared --cov-report=xml --fail-under=80
+        run: pytest tests/unit --cov=services --cov=shared --cov-report=xml --cov-fail-under=80
 
       - name: Upload coverage
         uses: codecov/codecov-action@v4

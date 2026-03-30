@@ -24,7 +24,7 @@ typecheck:
 	mypy --strict services/ shared/ scripts/
 
 coverage:
-	pytest tests/unit --cov=services --cov=shared --cov-report=html --fail-under=80
+	pytest tests/unit --cov=services --cov=shared --cov-report=html --cov-fail-under=80
 
 seed:
 	python scripts/seed_documents.py --ingest-url http://localhost:8001 --docs-dir data/dummy_docs/
